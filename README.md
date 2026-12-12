@@ -27,3 +27,7 @@ The all-size bound permits negative numbers and zero. For a finite set $P$ of po
 The bridge is in [Verification.lean](Verification.lean). [PROOF.md](PROOF.md) gives the statements and arguments. [PROVENANCE.md](PROVENANCE.md) records authorship and upstream pins.
 
 Run `bash scripts/fetch-deps.sh` and `./verify.sh` with the Lean version in [lean-toolchain](lean-toolchain). See [REPRODUCE.md](REPRODUCE.md) for installation and [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md) for the recorded run.
+
+## License
+
+Copyright 2026 Chris Ozols. The Lean proofs, scripts, and documentation in this repository are licensed under the [Apache License, Version 2.0](LICENSE). The vendored Formal Conjectures problem file keeps its upstream copyright notice and [licence](provenance/formal-conjectures/LICENSE). Third-party dependencies retain their respective licenses.
