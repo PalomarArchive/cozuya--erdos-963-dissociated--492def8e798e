@@ -1,0 +1,295 @@
+
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-12T19:52:10Z
+
+$ lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+$ lake --version
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+
+$ python3 scripts/audit.py pins
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
+LeanSearchClient d6b4c7be5be75ec4917c873ac50c756dc1436372
+importGraph a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+proofwidgets df72b022e558978a1c50264cfc4d7fec86fa8e04
+aesop 4a174c490d8707121c4a9290800489f105d85e07
+Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
+batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
+Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
+
+$ sha256sum --check --quiet SOURCE_SHA256SUMS
+
+$ lake clean astra963
+
+$ lake build Astra963 FormalConjecturesVendored Verification
+⚠ [1694/1699] Built Astra963.NearAffine (2.9s)
+warning: Astra963/NearAffine.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearAffine.lean: imports `Mathlib.Data.Finset.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearAffine.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearAffine.lean: imports `Mathlib.Data.Fin.VecNotation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearAffine.lean: imports `Mathlib.Algebra.Order.Ring.Int` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearAffine.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearAffine.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearAffine.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearAffine.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearAffine.lean: imports `Mathlib.Tactic.GCongr` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearAffine.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1695/1706] Built Astra963.NearMean (1.8s)
+warning: Astra963/NearMean.lean: imports `Mathlib.Topology.Instances.Real.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearMean.lean: imports `Mathlib.LinearAlgebra.Basis.VectorSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearMean.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearMean.lean: imports `Mathlib.Topology.Ultrafilter` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearMean.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearMean.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearMean.lean: imports `Mathlib.Tactic.GCongr` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearMean.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1782/1795] Built Astra963.NearCharge (1.2s)
+warning: Astra963/NearCharge.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearCharge.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1786/1796] Built Astra963.NearWindow (1.5s)
+warning: Astra963/NearWindow.lean: imports `Mathlib.Algebra.Order.Floor.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearWindow.lean: imports `Mathlib.Data.Int.Interval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearWindow.lean: imports `Mathlib.Algebra.Order.Archimedean.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearWindow.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearWindow.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1788/1800] Built Astra963.NearDen (1.5s)
+warning: Astra963/NearDen.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearDen.lean: imports `Mathlib.Data.Int.GCD` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearDen.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [1790/1800] Built Astra963.NearEight (3.5s)
+✔ [1792/1800] Built Astra963.NearMoment (1.9s)
+⚠ [1793/1800] Built Astra963.NearArea (1.8s)
+warning: Astra963/NearArea.lean: imports `Mathlib.Analysis.SpecificLimits.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearArea.lean: imports `Mathlib.Algebra.Order.Archimedean.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearArea.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearArea.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1795/1800] Built Astra963.NearBinary (1.5s)
+warning: Astra963/NearBinary.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [1796/1800] Built Astra963.NearFirst (1.8s)
+⚠ [1797/1821] Built Astra963.NearPrimitive (1.9s)
+warning: Astra963/NearPrimitive.lean: imports `Mathlib.Algebra.Ring.GeomSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2236/2286] Built Astra963.NearCells (1.8s)
+warning: Astra963/NearCells.lean: imports `Mathlib.Data.Int.ModEq` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearCells.lean: imports `Mathlib.Combinatorics.Pigeonhole` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2238/2289] Built Astra963.Imports (1.5s)
+warning: Astra963/Imports.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Algebra.BigOperators.Fin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Algebra.Field.ZMod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Algebra.Order.BigOperators.Expect` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Analysis.Asymptotics.AsymptoticEquivalent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Base` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Combinatorics.Additive.Dissociation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Combinatorics.Pigeonhole` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Data.Finset.Sort` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Data.Fin.VecNotation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Data.Int.ModEq` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Data.Nat.Prime.Infinite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Tactic.GCongr` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/Imports.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2240/2290] Built Astra963.NearRank (1.4s)
+✔ [2241/2290] Built Astra963.Upper (1.9s)
+✔ [2242/2290] Built Astra963.Sample (2.2s)
+✔ [2243/2291] Built Astra963.Base (1.8s)
+✔ [2245/2291] Built Astra963.Grid (2.0s)
+⚠ [2247/2292] Built Astra963.NearSieve (1.7s)
+warning: Astra963/NearSieve.lean: imports `Mathlib.NumberTheory.ArithmeticFunction.Moebius` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Astra963/NearSieve.lean: imports `Mathlib.Data.Nat.Squarefree` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2248/2292] Built Astra963.Steps (1.8s)
+✔ [2251/2292] Built Astra963.Selection (1.8s)
+✔ [2252/2292] Built Astra963.NearPrimes (2.0s)
+✔ [2253/2293] Built Astra963.LiftSample (3.4s)
+✔ [2255/2294] Built Astra963.Residues (2.1s)
+✔ [2256/2295] Built Astra963.NearHits (1.8s)
+✔ [2258/2295] Built Astra963.ListVariance (2.1s)
+ℹ [2259/2295] Built Astra963.Uniform (2.0s)
+info: Astra963/Uniform.lean:142:0: 'Astra963.Sweep.uniform_modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2261/2295] Built Astra963.Averages (1.7s)
+✔ [2263/2297] Built Astra963.NearPhase (1.7s)
+✔ [2264/2298] Built Astra963.Lists (1.9s)
+✔ [2265/2300] Built Astra963.Ladder (1.9s)
+✔ [2268/2300] Built Astra963.NearParallel (1.7s)
+✔ [2271/2303] Built Astra963.Profiles (2.3s)
+✔ [2273/2303] Built Astra963.NearRows (1.7s)
+✔ [2275/2304] Built Astra963.Moduli (1.9s)
+✔ [2277/2305] Built Astra963.NearExpected (1.7s)
+✔ [2280/2305] Built Astra963.Transfer (1.9s)
+✔ [2282/2309] Built Astra963.NearVariance (2.2s)
+✔ [2283/2309] Built Astra963.Scales (2.3s)
+✔ [2285/2311] Built Astra963.NearError (1.8s)
+✔ [2286/2311] Built Astra963.Pools (1.8s)
+✔ [2288/2311] Built Astra963.NearPool (1.7s)
+ℹ [2290/2312] Built Astra963.Real (4.2s)
+info: Astra963/Real.lean:213:0: 'Astra963.erdos963_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Astra963/Real.lean:214:0: 'Astra963.erdos963_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Astra963/Real.lean:215:0: 'Astra963.erdos963_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2292/2312] Built Astra963.NearMajorant (2.0s)
+✔ [2294/2313] Built Astra963.Certificates (3.4s)
+ℹ [2297/2316] Built Astra963.Estimate (2.1s)
+info: Astra963/Estimate.lean:132:0: 'Astra963.f_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Astra963/Estimate.lean:133:0: 'Astra963.erdos963_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Astra963/Estimate.lean:134:0: 'Astra963.erdos963_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Astra963/Estimate.lean:135:0: 'Astra963.erdos963_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2298/2317] Built Astra963.NearParts (1.8s)
+✔ [2301/2319] Built Astra963.Binary (1.9s)
+✔ [2304/2319] Built Astra963.NearCert (3.2s)
+✔ [2308/2319] Built Astra963.Recurrence (2.5s)
+✔ [2309/2322] Built Astra963.NearTail (1.9s)
+ℹ [2310/2325] Built Astra963.Sharp (2.0s)
+info: Astra963/Sharp.lean:175:0: 'Astra963.sample_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Astra963/Sharp.lean:176:0: 'Astra963.erdos963_recursive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Astra963/Sharp.lean:177:0: 'Astra963.f_iterated' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2777/2840] Built Astra963.NearBudget (1.5s)
+⚠ [3628/3700] Built Astra963.NearPrices (1.6s)
+warning: Astra963/NearPrices.lean: imports `Mathlib.Tactic.IntervalCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [4811/4858] Built Astra963.NearTriple (2.1s)
+✔ [5670/5732] Built Astra963.NearCode (1.7s)
+✔ [6538/6593] Built Astra963.NearRounding (1.6s)
+✔ [7209/7269] Built Astra963.NearSelect (1.5s)
+ℹ [8064/8130] Built Astra963.Three (1.8s)
+info: Astra963/Three.lean:114:0: 'Astra963.strong_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Astra963/Three.lean:115:0: 'Astra963.three_in_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Astra963/Three.lean:116:0: 'Astra963.erdos963_three_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Astra963/Three.lean:117:0: 'Astra963.erdos963_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Astra963/Three.lean:118:0: 'Astra963.erdos963_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9107/9111] Built FormalConjecturesUtil (3.6s)
+⚠ [9108/9111] Built FormalConjectures.ErdosProblems.«963» (3.2s)
+warning: FormalConjectures/ErdosProblems/963.lean:67:4: declaration uses `sorry`
+warning: FormalConjectures/ErdosProblems/963.lean:81:8: declaration uses `sorry`
+warning: FormalConjectures/ErdosProblems/963.lean:106:8: declaration uses `sorry`
+warning: FormalConjectures/ErdosProblems/963.lean:190:8: declaration uses `sorry`
+✔ [9110/9111] Built Verification (6.6s)
+Build completed successfully (9111 jobs).
+
+$ lake env lean --trust=0 scripts/ExactStatements.lean
+EXACT_STATEMENTS=PASS
+
+$ env LEAN_NUM_THREADS=1 lake env leanchecker -v Astra963
+replaying Astra963.NearPrices
+replaying Astra963.NearMajorant
+replaying Astra963.Imports
+replaying Astra963.Residues
+replaying Astra963.NearCert
+replaying Astra963.NearCode
+replaying Astra963.NearSelect
+replaying Astra963.Moduli
+replaying Astra963.NearPrimitive
+replaying Astra963.Certificates
+replaying Astra963.NearMean
+replaying Astra963.Averages
+replaying Astra963.NearError
+replaying Astra963.Real
+replaying Astra963.Steps
+replaying Astra963.NearMoment
+replaying Astra963.NearHits
+replaying Astra963.NearCells
+replaying Astra963.LiftSample
+replaying Astra963.Upper
+replaying Astra963.NearFirst
+replaying Astra963.Pools
+replaying Astra963.NearPool
+replaying Astra963.NearBinary
+replaying Astra963.NearWindow
+replaying Astra963.Recurrence
+replaying Astra963.Three
+replaying Astra963.NearTriple
+replaying Astra963.NearBudget
+replaying Astra963.Uniform
+replaying Astra963.NearAffine
+replaying Astra963.Profiles
+replaying Astra963.NearParts
+replaying Astra963.NearRows
+replaying Astra963.Lists
+replaying Astra963.NearDen
+replaying Astra963.ListVariance
+replaying Astra963.Sharp
+replaying Astra963.Transfer
+replaying Astra963.NearParallel
+replaying Astra963.Selection
+replaying Astra963.NearPrimes
+replaying Astra963.Grid
+replaying Astra963.Sample
+replaying Astra963.NearRounding
+replaying Astra963.NearExpected
+replaying Astra963.Base
+replaying Astra963.NearVariance
+replaying Astra963.Binary
+replaying Astra963.Ladder
+replaying Astra963.NearRank
+replaying Astra963.NearTail
+replaying Astra963.NearCharge
+replaying Astra963.NearEight
+replaying Astra963.NearArea
+replaying Astra963.Scales
+replaying Astra963.Estimate
+replaying Astra963.NearPhase
+replaying Astra963.NearSieve
+
+$ env LEAN_NUM_THREADS=1 lake env leanchecker --fresh -v Astra963.Three
+replaying Astra963.Three with --fresh
+
+KERNEL_REPLAY=PASS
+FRESH_REPLAY=PASS
+
+$ lake env lean --trust=0 scripts/PrintAxioms.lean
+'Astra963.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.erdos963_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.erdos963_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.erdos963_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.f_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.f_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.f_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.log_int_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.f_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.erdos963_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.erdos963_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.erdos963_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.erdos963_recursive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.f_iterated_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.f_iterated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verification.f_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verification.erdos963_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verification.erdos963_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verification.f_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verification.erdos963_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verification.erdos963_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verification.erdos963_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verification.erdos963_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verification.erdos963_floor_of_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.strong_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.three_in_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.erdos963_three_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.erdos963_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Verification.erdos963_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.erdos963_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.sample_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.good_of_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.Sweep.uniform_modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.nat_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.pull_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.strong_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.Capacity.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.Rec.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.le_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.rate_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.capacity_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Astra963.strong_crude' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ python3 scripts/audit.py axioms .build/kernel-check.log
+AXIOM_AUDIT=PASS (44 declarations)
+
+FULL_REBUILD=PASS
+
+VERIFY_EXIT_CODE=0

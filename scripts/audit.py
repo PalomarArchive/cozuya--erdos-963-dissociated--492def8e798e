@@ -1,0 +1,79 @@
+"""Check dependency revisions and enforce the theorem axiom allowlist."""
+
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+
+def git_revision(path):
+    return subprocess.check_output(
+        ["git", "-C", path, "rev-parse", "HEAD"], text=True
+    ).strip()
+
+
+def check_pins():
+    pins = json.loads(Path("TOOLCHAIN.json").read_text())
+    lock = json.loads(Path("lake-manifest.json").read_text())
+    lean_revision = subprocess.check_output(["lean", "--githash"], text=True).strip()
+    if lean_revision != pins["lean_commit"]:
+        raise SystemExit(f"Unexpected Lean revision: {lean_revision}")
+    for package in lock["packages"]:
+        name = package["name"]
+        expected = package["rev"]
+        actual = git_revision(f"{lock['packagesDir']}/{name}")
+        if actual != expected:
+            raise SystemExit(f"{name}: expected {expected}, got {actual}")
+        if name == "mathlib" and actual != pins["mathlib_commit"]:
+            raise SystemExit(f"Unexpected Mathlib revision: {actual}")
+        print(f"{name} {actual}")
+
+
+def check_axioms(log):
+    allowed = {"propext", "Classical.choice", "Quot.sound"}
+    commands = Path("scripts/PrintAxioms.lean").read_text()
+    expected = re.findall(r"^#print axioms (\S+)$", commands, re.MULTILINE)
+    actual = {}
+    for line in Path(log).read_text().splitlines():
+        match = re.fullmatch(
+            r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",
+            line,
+        )
+        if match is None:
+            raise SystemExit(f"Unexpected axiom audit output: {line}")
+        name, dependencies = match.groups()
+        if name in actual:
+            raise SystemExit(f"Duplicate axiom audit result for {name}")
+        actual[name] = set(dependencies.split(", ")) if dependencies else set()
+        extra = actual[name] - allowed
+        if extra:
+            raise SystemExit(f"{name}: disallowed axioms {', '.join(sorted(extra))}")
+    if not expected or list(actual) != expected:
+        raise SystemExit("Missing, extra, or misordered axiom results")
+    print(f"AXIOM_AUDIT=PASS ({len(actual)} declarations)")
+
+
+def record(exit_code, started, finished):
+    source_manifest = Path("SOURCE_SHA256SUMS")
+    metadata = {
+        "verification_exit_code": exit_code,
+        "status": "PASS" if exit_code == 0 else "FAIL",
+        "started_utc": started,
+        "finished_utc": finished,
+        "toolchain": json.loads(Path("TOOLCHAIN.json").read_text()),
+        "source_manifest_sha256": hashlib.sha256(source_manifest.read_bytes()).hexdigest(),
+        "axiom_allowlist": ["propext", "Classical.choice", "Quot.sound"],
+    }
+    Path(".build/verification.json").write_text(json.dumps(metadata, indent=2) + "\n")
+
+
+if sys.argv[1:] == ["pins"]:
+    check_pins()
+elif len(sys.argv) == 3 and sys.argv[1] == "axioms":
+    check_axioms(sys.argv[2])
+elif len(sys.argv) == 5 and sys.argv[1] == "record":
+    record(int(sys.argv[2]), sys.argv[3], sys.argv[4])
+else:
+    raise SystemExit("Usage: audit.py pins | audit.py axioms LOG | audit.py record CODE START END")

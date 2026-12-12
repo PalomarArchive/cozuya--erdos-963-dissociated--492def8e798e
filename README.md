@@ -1,0 +1,29 @@
+# Dissociated subsets of arbitrary real sets: a second-order estimate for Erdős problem 963
+
+> **Proved.** Let $L=\log_2 n$ and $J=\log_2 L$. Then $f(n)-L\to+\infty$. For every $\varepsilon>0$, eventually $L+(1/3-\varepsilon)J\le f(n)\le L+(1/2+\varepsilon)J$. Also $f(n)\ge\lfloor\log_2 n\rfloor$ for every $n\ge 2^{2^{163}+3}$. The all-size bound $f(n)\ge\lfloor\log_2 n\rfloor-3$ holds for every positive $n$.
+>
+> **Open.** Does $f(n)\ge\lfloor\log_2 n\rfloor$ hold for every positive integer $n$?
+>
+> **Trust model.** Lean kernel checking with only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
+
+For [Erdős problem 963](https://www.erdosproblems.com/963), $f(n)$ is the largest size guaranteed for a dissociated subset of every $n$-element real set. A set is dissociated if its subset sums are all distinct, including the empty sum. The result transfers the cube-root saving from the integer interval construction for Erdős problem 1 to arbitrary real sets. See [PRIOR_ART.md](PRIOR_ART.md).
+
+The all-size bound permits negative numbers and zero. For a finite set $P$ of positive reals, the stronger estimate is $|P|<8\cdot 2^{d(P)}$, where $d(P)$ is its largest dissociated subset size.
+
+| Theorem | Lean declaration |
+| --- | --- |
+| Equality with the pinned Formal Conjectures extremal function | `Verification.f_eq` |
+| Eventual floor bound | `Verification.erdos963_eventually` |
+| Eventual floor bound plus any fixed natural gain | `Verification.erdos963_plus` |
+| Explicit threshold $2^{2^{163}+3}$ for the floor bound | `Verification.erdos963_floor`, `Verification.erdos963_floor_of_pow` |
+| All-size lower bound within three elements of the floor logarithm | `Verification.erdos963_three` |
+| Selection of `d + 1` from at least `8 * 2^d` positive reals | `Astra963.erdos963_positive` |
+| Divergence of $f(n)-\log_2 n$ | `Verification.erdos963_difference` |
+| Two-sided second-order estimate for every positive $\varepsilon$ | `Verification.erdos963_second` |
+| Explicit two-sided bounds | `Verification.f_bounds` |
+| Asymptotic equivalence $f(n)\sim\log_2 n$ | `Verification.erdos963_asymptotic` |
+| Recursive lower bound and its logarithmic consequences | `Astra963.erdos963_recursive`, `Astra963.f_iterated` |
+
+The bridge is in [Verification.lean](Verification.lean). [PROOF.md](PROOF.md) gives the statements and arguments. [PROVENANCE.md](PROVENANCE.md) records authorship and upstream pins.
+
+Run `bash scripts/fetch-deps.sh` and `./verify.sh` with the Lean version in [lean-toolchain](lean-toolchain). See [REPRODUCE.md](REPRODUCE.md) for installation and [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md) for the recorded run.

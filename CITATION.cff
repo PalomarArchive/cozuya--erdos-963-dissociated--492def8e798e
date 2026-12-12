@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite this repository if you use these results."
+title: "Dissociated subsets of arbitrary real sets: a second-order estimate for Erdős problem 963"
+type: software
+authors:
+  - given-names: Chris
+    family-names: Ozols
+keywords:
+  - Erdős problems
+  - dissociated sets
+  - distinct subset sums
+  - additive combinatorics
+  - Lean 4
+  - formal verification
+references:
+  - type: website
+    title: "Erdős Problem 963"
+    authors:
+      - given-names: Thomas F.
+        family-names: Bloom
+    url: https://www.erdosproblems.com/963
+  - type: website
+    title: "Erdős Problem 1"
+    authors:
+      - given-names: Thomas F.
+        family-names: Bloom
+    url: https://www.erdosproblems.com/1
