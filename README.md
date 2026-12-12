@@ -30,6 +30,10 @@ The bridge is in [Verification.lean](Verification.lean). [PROOF.md](PROOF.md) gi
 
 Run `bash scripts/fetch-deps.sh` and `./verify.sh` with the Lean version in [lean-toolchain](lean-toolchain). See [REPRODUCE.md](REPRODUCE.md) for installation and [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md) for the recorded run.
 
+## Citation
+
+Release v1.0.0 is archived on Zenodo, DOI [10.5281/zenodo.25137984](https://doi.org/10.5281/zenodo.25137984). Citation metadata is in [CITATION.cff](CITATION.cff).
+
 ## License
 
 Copyright 2026 Chris Ozols. The Lean proofs, scripts, and documentation in this repository are licensed under the [Apache License, Version 2.0](LICENSE). The vendored Formal Conjectures problem file keeps its upstream copyright notice and [licence](provenance/formal-conjectures/LICENSE). Third-party dependencies retain their respective licenses.

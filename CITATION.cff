@@ -3,6 +3,9 @@ message: "Please cite this repository if you use these results."
 title: "Dissociated subsets of arbitrary real sets: a second-order estimate for Erdős problem 963"
 type: software
 license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-12"
+doi: "10.5281/zenodo.25137984"
 authors:
   - given-names: Chris
     family-names: Ozols
