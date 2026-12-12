@@ -103,3 +103,5 @@ This PR fills in the answer $\log_2 n$ for part (i) and marks it solved. The lea
 The all-positive-integer floor bound in part (ii) and the positive-real variant remain open. The local Lean audit checks the proofs using only `propext`, `Classical.choice`, and `Quot.sound`.
 
 Chris Ozols directed the work. GPT-6.3 Astra produced the mathematics and Lean. The lower-bound argument builds on the Erdős #1 cube-root construction credited to GPT-6 Astra in Boris Alexeev’s repository.
+
+**AI disclosure.** Claude Code revised the proposed declarations and drafted the PR description. OpenAI Codex wrote the proof repository’s Formal Conjectures bridge and verification harness, reviewed the submission draft, and added this disclosure.
