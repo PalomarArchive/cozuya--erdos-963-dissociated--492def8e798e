@@ -1,6 +1,6 @@
 # Formal Conjectures PR draft
 
-This draft changes `FormalConjectures/ErdosProblems/963.lean` upstream. It has **not** been compiled against upstream. Upstream builds with Lean 4.33.1 and its own linters. This repository builds the vendored problem file with Lean 4.35.0 and a compatibility module that has no `formal_proof` attribute. Build the edited file in an upstream checkout before opening the PR.
+This draft changes `FormalConjectures/ErdosProblems/963.lean` upstream. With the snippets below applied, and a placeholder address of the required shape in place of `<Palomar entry url>`, the edited file built without errors or warnings in a checkout of upstream `main` at commit `fcc65ae968f10a4a6309eeb2197d2f566f4d41c4` (Lean 4.33.1, upstream's prebuilt Mathlib files). That was a one-off job on this repository's pull request 3, [run 49041984426](https://github.com/cozuya/erdos-963-dissociated/actions/runs/49041984426). It built this one file, with the checks that run while the file elaborates, and not upstream's whole CI. The `formal_proof` attribute checks the shape of the address, not whether the entry exists, so the placeholder proves nothing about the entry: every `<Palomar entry url>` still has to become the real entry address. This repository itself builds the vendored problem file with Lean 4.35.0 and a compatibility module that has no `formal_proof` attribute. Upstream moves, so build the edited file again in an upstream checkout before opening the PR.
 
 ## Steps for the submitter before opening the PR
 
