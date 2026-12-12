@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Algebra.Order.BigOperators.Expect
 public import Mathlib.Analysis.Asymptotics.AsymptoticEquivalent

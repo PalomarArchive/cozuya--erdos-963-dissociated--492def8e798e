@@ -45,7 +45,7 @@ private def fine := (Ultrafilter.of (atTop : Filter ℕ) : Filter ℕ)
 private instance : fine.NeBot := by unfold fine; infer_instance
 private lemma fine_le : fine ≤ atTop := Ultrafilter.of_le _
 
-def area : (ℝ → ℝ) →ₗ[ℝ] ℝ := (extend_limit fine grid).choose
+@[no_expose] def area : (ℝ → ℝ) →ₗ[ℝ] ℝ := (extend_limit fine grid).choose
 
 lemma area_of_tendsto {f : ℝ → ℝ} {c : ℝ}
     (h : Tendsto (fun J => grid J f) atTop (𝓝 c)) : area f = c :=

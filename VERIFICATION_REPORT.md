@@ -14,7 +14,7 @@ The local run used `./verify.sh --replay`. It rechecks all local Astra963 module
 
 ## Local evidence
 
-The checked-in files record the local run at release v1.0.0, before the Lean files were moved to the module system. That port added header lines only and changed no declaration. The workflow reruns the full check, with the comparator, on every commit and keeps its transcripts as a run artifact.
+The checked-in files record the local run at release v1.0.0, before the Lean files were moved to the module system. That port added header lines, one import and `@[no_expose]` on two definitions, as [PROVENANCE.md](PROVENANCE.md) records, and edited no statement or proof. The workflow reruns the full check, with the comparator, on every commit and keeps its transcripts as a run artifact.
 
 - [Verification transcript](evidence/verification.log)
 - [Kernel axiom output](evidence/kernel-check.log)

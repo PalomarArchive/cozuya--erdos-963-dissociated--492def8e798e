@@ -167,7 +167,7 @@ automation:
       framework: "Claude Code"
       tool_setup: >-
         Revised packaging and documentation, ported the Lean files to Lean's
-        module system by adding header lines only, and added Challenge.lean,
+        module system without editing any statement or proof, and added Challenge.lean,
         Solution.lean, comparator.json and this file.
   notes: >-
     Chris Ozols directed the project. All mathematics and proofs were produced

@@ -224,7 +224,7 @@ private theorem mean_exists (G : Type) [AddCommGroup G] : Nonempty (Mean G) := b
       ((le_div_iff₀ (by positivity : 0 < ((i.2+1 : ℕ):ℝ))).mp (hm i t h₁ f B hB))
   exact hk.not_ge (by rwa [mul_comm] at hu)
 
-def av : (G → ℝ) →ₗ[ℝ] ℝ := (Classical.choice (mean_exists G)).val
+@[no_expose] def av : (G → ℝ) →ₗ[ℝ] ℝ := (Classical.choice (mean_exists G)).val
 
 @[simp] lemma av_const (c : ℝ) : av (G:=G) (fun _ => c) = c :=
   (Classical.choice (mean_exists G)).constant c
