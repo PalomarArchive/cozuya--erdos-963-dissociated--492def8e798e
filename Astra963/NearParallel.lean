@@ -1,7 +1,12 @@
-import Astra963.NearPhase
+module
+
+public import Astra963.NearPhase
 
 /-! In a proportional pair of first roundings, the primitive condition
 at the larger label forces a nonzero integer cross difference. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

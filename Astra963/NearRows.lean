@@ -1,6 +1,11 @@
-import Astra963.NearParallel
+module
+
+public import Astra963.NearParallel
 
 /-! Group the second roundings by their positive input x. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

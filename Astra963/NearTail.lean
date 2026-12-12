@@ -1,6 +1,11 @@
-import Astra963.NearCert
+module
+
+public import Astra963.NearCert
 
 /-! Tail bound for empty first lists and summation of the scaled costs. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

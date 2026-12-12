@@ -1,10 +1,15 @@
-import Astra963.NearFirst
-import Astra963.NearRank
-import Mathlib.NumberTheory.ArithmeticFunction.Moebius
-import Mathlib.Data.Nat.Squarefree
+module
+
+public import Astra963.NearFirst
+public import Astra963.NearRank
+public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+public import Mathlib.Data.Nat.Squarefree
 
 /-! A squarefree sieve for the two types of lists. Only the early
 lists force an odd multiple, in which case 2 can be omitted. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset ArithmeticFunction

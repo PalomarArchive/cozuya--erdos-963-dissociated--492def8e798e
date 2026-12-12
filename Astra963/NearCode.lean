@@ -1,7 +1,12 @@
-import Astra963.NearTriple
+module
+
+public import Astra963.NearTriple
 
 /-! A positive integer linear functional separating a finite set of
 terminal candidates. Its base only has to dominate the last two digits. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

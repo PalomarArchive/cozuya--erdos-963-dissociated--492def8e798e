@@ -1,8 +1,12 @@
-import Mathlib.Tactic.Ring
-import Astra963.NearEight
+module
+
+public import Mathlib.Tactic.Ring
+public import Astra963.NearEight
 
 /-! The binary induction. An affine selection on one side extends
 across the first varying binary digit, since its coefficient sum is zero. -/
+
+@[expose] public section
 
 namespace Astra963.Near
 open Finset

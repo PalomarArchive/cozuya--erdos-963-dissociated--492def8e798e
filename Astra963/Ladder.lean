@@ -1,6 +1,11 @@
-import Astra963.Averages
+module
+
+public import Astra963.Averages
 
 /-! Finite walks used for the explicit modular estimate. -/
+
+@[expose] public section
+
 namespace Astra963.Sweep
 
 def Line : ℕ → List ℕ → ℕ → Prop

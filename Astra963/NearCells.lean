@@ -1,10 +1,15 @@
-import Astra963.NearBinary
-import Astra963.NearCharge
-import Mathlib.Data.Int.ModEq
-import Mathlib.Combinatorics.Pigeonhole
+module
+
+public import Astra963.NearBinary
+public import Astra963.NearCharge
+public import Mathlib.Data.Int.ModEq
+public import Mathlib.Combinatorics.Pigeonhole
 
 /-! A class modulo 32 splits into two classes modulo 64.
 The dominant class controls the smaller by ternary representations. -/
+
+@[expose] public section
+
 namespace Astra963.Near
 open Finset
 

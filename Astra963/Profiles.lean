@@ -1,7 +1,11 @@
-import Astra963.Ladder
+module
+
+public import Astra963.Ladder
 
 /-! Quadratic upper profiles for prefix sums, with a linear interpolation
 during the transition from width L to L+1. -/
+
+@[expose] public section
 
 noncomputable section
 namespace Astra963.Sweep

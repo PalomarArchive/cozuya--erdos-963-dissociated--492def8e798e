@@ -1,9 +1,14 @@
-import Astra963.NearParts
+module
+
+public import Astra963.NearParts
 
 /-! Rational certificates. Each line gives the interval endpoints and an
 upper bound in millionths. For early lists the other number is the
 integer root k. For the last list the other entries are the quadratic
 coefficients and an integer minimizer. Every check uses Lean arithmetic. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

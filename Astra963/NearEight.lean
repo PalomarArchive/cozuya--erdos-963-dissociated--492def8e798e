@@ -1,7 +1,12 @@
-import Astra963.NearAffine
+module
+
+public import Astra963.NearAffine
 
 /-! A short disjunction proof for eight ordered points. Each clash
 is an equality of the two outer gaps of a four-point subsequence. -/
+
+@[expose] public section
+
 namespace Astra963.Near
 open Finset
 

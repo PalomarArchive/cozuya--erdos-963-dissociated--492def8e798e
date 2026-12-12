@@ -1,9 +1,14 @@
-import Astra963.Imports
+module
+
+public import Astra963.Imports
 
 /-!
 Exact finite grids for the stronger sampling lemma. All expectations are
 averages over finite sets. The preliminary modulus may be highly composite.
 -/
+
+@[expose] public section
+
 open Finset
 open scoped BigOperators
 

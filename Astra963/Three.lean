@@ -1,9 +1,14 @@
-import Astra963.NearSelect
-import Astra963.Real
-import Astra963.Upper
+module
+
+public import Astra963.NearSelect
+public import Astra963.Real
+public import Astra963.Upper
 
 /-! The all-sizes bound for Erdős 963. This uses the same real-set
 convention and the same extremal function as the asymptotic results. -/
+
+@[expose] public section
+
 namespace Astra963
 open Finset
 

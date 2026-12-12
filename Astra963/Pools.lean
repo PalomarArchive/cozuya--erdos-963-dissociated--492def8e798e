@@ -1,7 +1,12 @@
-import Astra963.Scales
+module
+
+public import Astra963.Scales
 
 /-! Either the upper labels contain a dense narrow cluster, or one can
 use separated pools. The latter work for all choices of representatives. -/
+
+@[expose] public section
+
 namespace Astra963
 open Finset
 

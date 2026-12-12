@@ -1,7 +1,12 @@
-import Astra963.NearExpected
+module
+
+public import Astra963.NearExpected
 
 /-! Conditional and total variance. The phase radius is chosen once per
 list so that its mean count has the specified quadratic coefficient. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

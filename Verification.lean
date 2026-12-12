@@ -1,6 +1,10 @@
-import Astra963.Sharp
-import Astra963.Three
-import FormalConjectures.ErdosProblems.«963»
+module
+
+public import Astra963.Sharp
+public import Astra963.Three
+public import FormalConjectures.ErdosProblems.«963»
+
+@[expose] public section
 
 open Filter Asymptotics
 

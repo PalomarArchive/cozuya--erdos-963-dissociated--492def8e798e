@@ -1,11 +1,15 @@
-import Astra963.Pools
-import Astra963.Lists
+module
+
+public import Astra963.Pools
+public import Astra963.Lists
 
 /-!
 A deterministic certificate consists of pools of labels and one congruence
 for each pool. It forbids simultaneous relations in the labels and the
 chosen representatives of the congruences.
 -/
+
+@[expose] public section
 
 namespace Astra963
 open Finset

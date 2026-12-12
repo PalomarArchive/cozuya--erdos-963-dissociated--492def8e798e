@@ -1,7 +1,12 @@
-import Astra963.NearCells
+module
+
+public import Astra963.NearCells
 
 /-! Reduction to a set of exactly 8·2^d positive integers in which fewer than
 half the elements are divisible by p for each p ≥ 2. -/
+
+@[expose] public section
+
 namespace Astra963.Near
 open Finset
 

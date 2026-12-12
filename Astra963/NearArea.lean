@@ -1,11 +1,16 @@
-import Astra963.NearMean
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+
+public import Astra963.NearMean
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
 
 /-! Averages of mesh samples j/J, with j from 0 through J-1.
 Only finite sums pass between this mesh and the two random phases. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset Filter Topology

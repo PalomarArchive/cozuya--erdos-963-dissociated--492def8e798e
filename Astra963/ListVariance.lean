@@ -1,6 +1,11 @@
-import Astra963.LiftSample
+module
+
+public import Astra963.LiftSample
 
 /-! A variance bound uniform in the actual height of the inputs. -/
+
+@[expose] public section
+
 open Finset
 open scoped BigOperators
 namespace Astra963.Grid

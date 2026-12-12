@@ -1,7 +1,12 @@
-import Astra963.NearArea
-import Mathlib.Algebra.Ring.GeomSum
+module
+
+public import Astra963.NearArea
+public import Mathlib.Algebra.Ring.GeomSum
 
 /-! Exact grid integrals from elementary telescoping inequalities. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset Filter Topology

@@ -1,9 +1,14 @@
-import Astra963.Scales
+module
+
+public import Astra963.Scales
 
 /-!
 Reduction of an arbitrary finite input to a positive integer input.
 The proof works in every vector space over the rationals.
 -/
+
+@[expose] public section
+
 open Finset Filter
 namespace Astra963
 

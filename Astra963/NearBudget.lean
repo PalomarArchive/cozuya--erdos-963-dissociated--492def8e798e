@@ -1,6 +1,11 @@
-import Astra963.NearTail
+module
+
+public import Astra963.NearTail
 
 /-! Some finite mesh and some phase choice have total cost below one. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

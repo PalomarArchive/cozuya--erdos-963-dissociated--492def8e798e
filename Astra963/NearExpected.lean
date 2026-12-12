@@ -1,6 +1,11 @@
-import Astra963.NearRows
+module
+
+public import Astra963.NearRows
 
 /-! Iterated averages over the two roundings. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

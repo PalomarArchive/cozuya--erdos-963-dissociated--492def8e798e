@@ -1,9 +1,14 @@
-import Mathlib.Tactic.LinearCombination
-import Astra963.NearWindow
-import Mathlib.Data.Int.GCD
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import Mathlib.Tactic.LinearCombination
+public import Astra963.NearWindow
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Analysis.Real.Sqrt
 
 /-! Reduced denominators and their sum over an arbitrary set. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

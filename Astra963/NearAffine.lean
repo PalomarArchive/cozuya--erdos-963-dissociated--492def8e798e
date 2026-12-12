@@ -1,17 +1,22 @@
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Algebra.Order.Ring.Int
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Algebra.Order.Ring.Int
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.Positivity
 
 /-! Affine and ordinary selections on signed integers.
 We use the five-element test on a sorted list to start the binary induction. -/
+
+@[expose] public section
+
 namespace Astra963.Near
 open Finset
 

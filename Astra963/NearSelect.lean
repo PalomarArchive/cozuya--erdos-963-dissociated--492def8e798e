@@ -1,6 +1,11 @@
-import Astra963.NearRounding
+module
+
+public import Astra963.NearRounding
 
 /-! Assembling the d+1 different labels. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

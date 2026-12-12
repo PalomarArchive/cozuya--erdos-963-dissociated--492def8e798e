@@ -1,6 +1,11 @@
-import Astra963.Transfer
+module
+
+public import Astra963.Transfer
 
 /-! Dyadic intervals, the top part of the input, and the recurrence. -/
+
+@[expose] public section
+
 open Finset
 namespace Astra963
 

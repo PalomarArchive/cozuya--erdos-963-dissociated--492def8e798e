@@ -1,6 +1,11 @@
-import Astra963.Base
+module
+
+public import Astra963.Base
 
 /-! Elementary selection results for problem 963. -/
+
+@[expose] public section
+
 open Finset
 namespace Astra963
 

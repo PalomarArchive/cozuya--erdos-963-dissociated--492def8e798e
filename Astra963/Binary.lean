@@ -1,6 +1,11 @@
-import Astra963.Certificates
+module
+
+public import Astra963.Certificates
 
 /-! Starting the recursion by distinct 2-adic valuations. -/
+
+@[expose] public section
+
 namespace Astra963
 open Finset
 

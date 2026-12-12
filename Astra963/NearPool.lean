@@ -1,6 +1,11 @@
-import Astra963.NearError
+module
+
+public import Astra963.NearError
 
 /-! The actual finite candidate sets and the cost functions. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

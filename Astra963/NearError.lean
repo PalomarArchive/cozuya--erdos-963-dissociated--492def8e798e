@@ -1,8 +1,13 @@
-import Astra963.NearPrimitive
-import Astra963.NearVariance
+module
+
+public import Astra963.NearPrimitive
+public import Astra963.NearVariance
 
 /-! The variance error is capped on a short initial interval. On each
 successive dyadic interval its area is bounded by η. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

@@ -1,6 +1,10 @@
-import Astra963.Steps
+module
+
+public import Astra963.Steps
 
 /-! An adjacent averaging walk produces balanced modular labels. -/
+
+@[expose] public section
 
 namespace Astra963.Sweep
 open Finset

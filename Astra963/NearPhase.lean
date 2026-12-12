@@ -1,6 +1,11 @@
-import Astra963.NearHits
+module
+
+public import Astra963.NearHits
 
 /-! Conditional moments of a single second-phase hit. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset
