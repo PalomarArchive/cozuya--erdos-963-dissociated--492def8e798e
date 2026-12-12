@@ -8,7 +8,7 @@ These come from upstream `CONTRIBUTING.md`.
 
 1. Sign the Google Contributor License Agreement.
 2. Open an upstream issue describing the planned contribution, and link the PR to it.
-3. Register the proof with the Palomar registry. Upstream requires a new `formal_proof` link on a `research solved` statement to be a Palomar entry address of the form `https://palomar-registry.org/entry.html?id=...`. A GitHub permalink fails the linter. Replace every `<Palomar entry url>` below with the entry address.
+3. Register the proof with the Palomar registry. Upstream requires a new `formal_proof` link on a `research solved` statement to be a Palomar entry address of the form `https://palomar-registry.org/entry.html?id=...`. A GitHub permalink fails the linter. Replace every `<Palomar entry url>` below with the entry address. This repository carries the files the registry checks: [Challenge.lean](Challenge.lean), [Solution.lean](Solution.lean), [comparator.json](comparator.json) and [formalization.yaml](formalization.yaml). The challenge states part (i) with the answer unfolded and the five variants below with the same statements, under the names `Erdos963.erdos963_asymptotic`, `erdos963_plus`, `erdos963_floor`, `erdos963_second`, `f_bounds` and `erdos963_three`.
 4. In an upstream checkout, run `lake exe cache get` and `lake build`, and check that the embedded links resolve.
 
 ## Part (i): fill in the answer

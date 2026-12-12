@@ -1,6 +1,6 @@
 name = "astra963"
 version = "0.1.0"
-defaultTargets = ["Astra963", "FormalConjecturesVendored", "Verification"]
+defaultTargets = ["Astra963", "FormalConjecturesVendored", "Verification", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -18,3 +18,9 @@ globs = ["FormalConjecturesUtil", "FormalConjectures.ErdosProblems.+"]
 
 [[lean_lib]]
 name = "Verification"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

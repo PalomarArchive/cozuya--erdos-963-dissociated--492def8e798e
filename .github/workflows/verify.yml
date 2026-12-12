@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   verify:
-    name: Full Lean rebuild, exact statements, and axioms
+    name: Full Lean rebuild, exact statements, axioms, and comparator
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -37,6 +37,16 @@ jobs:
       - name: Rebuild and check statements and axioms
         run: ./verify.sh
 
+      - name: Install the comparator sandbox
+        # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor,
+        # which bubblewrap needs. The runner is disposable.
+        run: |
+          sudo apt-get install --yes bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Judge Solution.lean against Challenge.lean
+        run: ./scripts/comparator.sh
+
       - name: Preserve verification evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -46,6 +56,7 @@ jobs:
             .build/verification.log
             .build/kernel-check.log
             .build/verification.json
+            .build/comparator.log
           include-hidden-files: true
           if-no-files-found: warn
           retention-days: 90

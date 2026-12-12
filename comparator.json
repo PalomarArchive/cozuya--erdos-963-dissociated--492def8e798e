@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos963.erdos963_difference",
+    "Erdos963.erdos963_second",
+    "Erdos963.f_bounds",
+    "Erdos963.erdos963_plus",
+    "Erdos963.erdos963_floor",
+    "Erdos963.erdos963_three",
+    "Erdos963.erdos963_asymptotic"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

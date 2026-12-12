@@ -1,4 +1,4 @@
-"""Check dependency revisions and enforce the theorem axiom allowlist."""
+"""Check dependency revisions, Lean source layout, and the theorem axiom allowlist."""
 
 import hashlib
 import json
@@ -55,6 +55,58 @@ def check_axioms(log):
     print(f"AXIOM_AUDIT=PASS ({len(actual)} declarations)")
 
 
+def has_module_header(text):
+    """True if the first token after whitespace and plain comments is `module`."""
+    index = 0
+    while index < len(text):
+        if text[index] in " \r\n":
+            index += 1
+        elif text.startswith("--", index):
+            end = text.find("\n", index)
+            index = len(text) if end < 0 else end + 1
+        elif text.startswith("/-", index) and not text.startswith(("/--", "/-!"), index):
+            index += 3
+            depth = 1
+            while depth:
+                marker = re.compile(r"/-|-/").search(text, index)
+                if marker is None:
+                    return False
+                depth += 1 if marker.group() == "/-" else -1
+                index = marker.end()
+        else:
+            return re.match(r"module(?![\w.'!?])", text[index:]) is not None
+    return False
+
+
+def check_sources():
+    """Every Lean file is a module of at most 10,000 lines; Challenge.lean stays small."""
+    files = subprocess.check_output(
+        ["git", "ls-files", "--cached", "--others", "--exclude-standard", "--", "*.lean"],
+        text=True,
+    ).split("\n")
+    files = sorted(name for name in files if name)
+    problems = []
+    for name in files:
+        path = Path(name)
+        if path.is_symlink():
+            problems.append(f"{name}: symbolic link")
+            continue
+        text = path.read_bytes().decode("utf-8")
+        lines = text.count("\n") + int(bool(text) and not text.endswith("\n"))
+        if path.name != "lakefile.lean" and not has_module_header(text):
+            problems.append(f"{name}: no module header")
+        if lines > 10_000:
+            problems.append(f"{name}: more than 10,000 lines")
+        if name == "Challenge.lean" and (lines > 1_000 or len(text.encode()) > 100 * 1024):
+            problems.append(f"{name}: over 1,000 lines or 100 KiB")
+    for name in ("Challenge.lean", "Solution.lean"):
+        if name not in files:
+            problems.append(f"{name}: missing")
+    if problems:
+        raise SystemExit("\n".join(problems))
+    print(f"SOURCE_LAYOUT=PASS ({len(files)} Lean modules)")
+
+
 def record(exit_code, started, finished):
     source_manifest = Path("SOURCE_SHA256SUMS")
     metadata = {
@@ -71,9 +123,13 @@ def record(exit_code, started, finished):
 
 if sys.argv[1:] == ["pins"]:
     check_pins()
+elif sys.argv[1:] == ["sources"]:
+    check_sources()
 elif len(sys.argv) == 3 and sys.argv[1] == "axioms":
     check_axioms(sys.argv[2])
 elif len(sys.argv) == 5 and sys.argv[1] == "record":
     record(int(sys.argv[2]), sys.argv[3], sys.argv[4])
 else:
-    raise SystemExit("Usage: audit.py pins | audit.py axioms LOG | audit.py record CODE START END")
+    raise SystemExit(
+        "Usage: audit.py pins | audit.py sources | audit.py axioms LOG | audit.py record CODE START END"
+    )
