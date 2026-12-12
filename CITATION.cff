@@ -2,9 +2,29 @@ cff-version: 1.2.0
 message: "Please cite this repository if you use these results."
 title: "Dissociated subsets of arbitrary real sets: a second-order estimate for Erdős problem 963"
 type: software
+license: Apache-2.0
 authors:
   - given-names: Chris
     family-names: Ozols
+    website: "https://github.com/cozuya"
+url: "https://github.com/cozuya/erdos-963-dissociated"
+repository-code: "https://github.com/cozuya/erdos-963-dissociated"
+abstract: >-
+  Lean-verified estimates for Erdős problem 963. Let f(n) be the largest size
+  guaranteed for a dissociated subset of every n-element set of real numbers,
+  L = log2 n and J = log2 L. Then f(n) - L tends to infinity; for every
+  eps > 0, eventually L + (1/3 - eps) J <= f(n) <= L + (1/2 + eps) J;
+  f(n) >= floor(log2 n) for every n >= 2^(2^163 + 3); and
+  f(n) >= floor(log2 n) - 3 for every positive n. Whether
+  f(n) >= floor(log2 n) holds for every positive integer n remains open.
+  The lower bound transfers the known cube-root saving from the integer
+  interval construction for Erdős problem 1 to arbitrary real sets. Chris
+  Ozols directed the project; GPT-6.3 Astra produced the mathematics and the
+  original Lean development; OpenAI Codex (GPT-6) packaged the repository and
+  wrote the Formal Conjectures bridge and verification harness. Verified with
+  Lean 4.35.0 and a pinned Mathlib commit; the audited theorems depend only on
+  the axioms propext, Classical.choice and Quot.sound. Independent human
+  review is pending. No exhaustive priority claim is made.
 keywords:
   - Erdős problems
   - dissociated sets

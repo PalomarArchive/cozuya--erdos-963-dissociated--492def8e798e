@@ -216,7 +216,7 @@ $$
  \le 8hn^{3/2}\left(\sum_{e\mid A} e^{-3/2}\right)^2
  \le 72hn^{3/2}.
 $$
-The last sum is at most 3 by telescoping $2/\sqrt{e-1}-2/\sqrt e$ for $e\ge2$. This replaces the weighted gcd-sum argument of the handwritten proof. See `var_mix` in [NearMoment](Astra963/NearMoment.lean) and `first_variance` in [NearFirst](Astra963/NearFirst.lean).
+The last sum is at most 3 by telescoping $2/\sqrt{e-1}-2/\sqrt e$ for $e\ge2$. This replaces the weighted gcd-sum argument of an earlier handwritten draft, which is not part of this repository. See `var_mix` in [NearMoment](Astra963/NearMoment.lean) and `first_variance` in [NearFirst](Astra963/NearFirst.lean).
 
 To bound $\mathbb E\operatorname{Var}(Z\mid u)$, nonproportional rows $(x,q),(y,q')$ have zero covariance. One can translate $(t,v)$ to advance the first phase by any amount while fixing the second. Diagonal variances cost at most $\lambda$ after averaging. For a proportional pair $x=ga<y=gb$, $\gcd(a,b)=1$, we have $b\mid q'$. At most one $q$ goes with each $q'$, and on average at most $2h/b$ such $q'$ occur. Simultaneous primitive hits require
 $$

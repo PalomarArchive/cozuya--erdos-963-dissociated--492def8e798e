@@ -1,10 +1,12 @@
 # Dissociated subsets of arbitrary real sets: a second-order estimate for Erdős problem 963
 
+**Directed by Chris Ozols. GPT-6.3 Astra produced the mathematics and the original Lean development. See [PROVENANCE.md](PROVENANCE.md).**
+
 > **Proved.** Let $L=\log_2 n$ and $J=\log_2 L$. Then $f(n)-L\to+\infty$. For every $\varepsilon>0$, eventually $L+(1/3-\varepsilon)J\le f(n)\le L+(1/2+\varepsilon)J$. Also $f(n)\ge\lfloor\log_2 n\rfloor$ for every $n\ge 2^{2^{163}+3}$. The all-size bound $f(n)\ge\lfloor\log_2 n\rfloor-3$ holds for every positive $n$.
 >
 > **Open.** Does $f(n)\ge\lfloor\log_2 n\rfloor$ hold for every positive integer $n$?
 >
-> **Trust model.** Lean kernel checking with only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
+> **Trust model.** Lean kernel checking with only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`. Independent human review is pending. See [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md).
 
 For [Erdős problem 963](https://www.erdosproblems.com/963), $f(n)$ is the largest size guaranteed for a dissociated subset of every $n$-element real set. A set is dissociated if its subset sums are all distinct, including the empty sum. The result transfers the cube-root saving from the integer interval construction for Erdős problem 1 to arbitrary real sets. See [PRIOR_ART.md](PRIOR_ART.md).
 
@@ -21,9 +23,13 @@ The all-size bound permits negative numbers and zero. For a finite set $P$ of po
 | Divergence of $f(n)-\log_2 n$ | `Verification.erdos963_difference` |
 | Two-sided second-order estimate for every positive $\varepsilon$ | `Verification.erdos963_second` |
 | Explicit two-sided bounds | `Verification.f_bounds` |
-| Asymptotic equivalence $f(n)\sim\log_2 n$ | `Verification.erdos963_asymptotic` |
+| Asymptotic equivalence $f(n)\sim\log_2 n$, already implied by earlier results (see [PRIOR_ART.md](PRIOR_ART.md)) | `Verification.erdos963_asymptotic` |
 | Recursive lower bound and its logarithmic consequences | `Astra963.erdos963_recursive`, `Astra963.f_iterated` |
 
 The bridge is in [Verification.lean](Verification.lean). [PROOF.md](PROOF.md) gives the statements and arguments. [PROVENANCE.md](PROVENANCE.md) records authorship and upstream pins.
 
 Run `bash scripts/fetch-deps.sh` and `./verify.sh` with the Lean version in [lean-toolchain](lean-toolchain). See [REPRODUCE.md](REPRODUCE.md) for installation and [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md) for the recorded run.
+
+## License
+
+Copyright 2026 Chris Ozols. The Lean proofs, scripts, and documentation in this repository are licensed under the [Apache License, Version 2.0](LICENSE). The vendored Formal Conjectures problem file keeps its upstream copyright notice and [licence](provenance/formal-conjectures/LICENSE). Third-party dependencies retain their respective licenses.
