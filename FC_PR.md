@@ -1,34 +1,70 @@
 # Formal Conjectures PR draft
 
-Insert these declarations inside `namespace Erdos963` in `FormalConjectures/ErdosProblems/963.lean`. The `<repo url>` placeholders are for the future public permalink to `Verification.lean`. The `sorry` bodies follow the upstream convention for externally formalized statements.
+This draft changes `FormalConjectures/ErdosProblems/963.lean` upstream. It has **not** been compiled against upstream. Upstream builds with Lean 4.33.1 and its own linters. This repository builds the vendored problem file with Lean 4.35.0 and a compatibility module that has no `formal_proof` attribute. Build the edited file in an upstream checkout before opening the PR.
+
+## Steps for the submitter before opening the PR
+
+These come from upstream `CONTRIBUTING.md`.
+
+1. Sign the Google Contributor License Agreement.
+2. Open an upstream issue describing the planned contribution, and link the PR to it.
+3. Register the proof with the Palomar registry. Upstream requires a new `formal_proof` link on a `research solved` statement to be a Palomar entry address of the form `https://palomar-registry.org/entry.html?id=...`. A GitHub permalink fails the linter. Replace every `<Palomar entry url>` below with the entry address.
+4. In an upstream checkout, run `lake exe cache get` and `lake build`, and check that the embedded links resolve.
+
+## Part (i): fill in the answer
+
+Upstream states part (i) as a value question with the unknown `erdos_963.parts.i.answer`. The upstream convention is to fill in the definition, leave the statement unchanged, and mark it solved. Replace
 
 ```lean
-/-- The floor-logarithm lower bound holds for all sufficiently large cardinalities. -/
-@[category research solved, AMS 5 11, formal_proof using lean4 at "<repo url>"]
-theorem erdos_963.variants.eventually :
-    ∀ᶠ n : ℕ in atTop, Nat.log 2 n ≤ f n := by
-  sorry
+def erdos_963.parts.i.answer : ℕ → ℝ := sorry
+```
 
-/-- Every fixed additive gain over the floor logarithm holds eventually. -/
-@[category research solved, AMS 5 11, formal_proof using lean4 at "<repo url>"]
+with
+
+```lean
+noncomputable def erdos_963.parts.i.answer : ℕ → ℝ := fun n ↦ Real.logb 2 n
+```
+
+and change the attribute line of `erdos_963.parts.i` from
+
+```lean
+@[category research open, question value, AMS 5 11]
+```
+
+to
+
+```lean
+@[category research solved, question value, AMS 5 11,
+  formal_proof using lean4 at "<Palomar entry url>"]
+```
+
+The statement and its `sorry` body stay as they are. `Verification.erdos963_asymptotic` proves the statement with the answer unfolded. The leading asymptotic was already implied by earlier results, as [PRIOR_ART.md](PRIOR_ART.md) records, so the PR description says so.
+
+## New variants
+
+Insert these declarations inside `namespace Erdos963`. The `sorry` bodies follow the upstream convention for externally formalized statements.
+
+```lean
+/-- For every fixed $m$, the bound $f(n)\geq \lfloor\log_2 n\rfloor + m$ holds for all
+sufficiently large $n$. -/
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "<Palomar entry url>"]
 theorem erdos_963.variants.plus (m : ℕ) :
     ∀ᶠ n : ℕ in atTop, Nat.log 2 n + m ≤ f n := by
   sorry
 
-/-- An explicit threshold for the floor-logarithm lower bound. -/
-@[category research solved, AMS 5 11, formal_proof using lean4 at "<repo url>"]
-theorem erdos_963.variants.floor {n : ℕ} (hn : 2^163 + 3 ≤ Nat.log 2 n) :
+/-- The bound $f(n)\geq \lfloor\log_2 n\rfloor$ holds whenever
+$\lfloor\log_2 n\rfloor\geq 2^{163}+3$. -/
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "<Palomar entry url>"]
+theorem erdos_963.variants.floor {n : ℕ} (hn : 2 ^ 163 + 3 ≤ Nat.log 2 n) :
     Nat.log 2 n ≤ f n := by
   sorry
 
-/-- The gap between the extremal function and the base-two logarithm diverges. -/
-@[category research solved, AMS 5 11, formal_proof using lean4 at "<repo url>"]
-theorem erdos_963.variants.difference :
-    Tendsto (fun n : ℕ => (f n : ℝ) - Real.logb 2 n) atTop atTop := by
-  sorry
-
-/-- Second-order lower and upper bounds with coefficients one third and one half. -/
-@[category research solved, AMS 5 11, formal_proof using lean4 at "<repo url>"]
+/-- With $L=\log_2 n$ and $J=\log_2 L$, for every $\varepsilon>0$ and all sufficiently large $n$,
+$L+(1/3-\varepsilon)J\leq f(n)\leq L+(1/2+\varepsilon)J$. -/
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "<Palomar entry url>"]
 theorem erdos_963.variants.second (ε : ℝ) (hε : 0 < ε) :
     ∀ᶠ n : ℕ in atTop,
       let L := Real.logb 2 n
@@ -37,34 +73,33 @@ theorem erdos_963.variants.second (ε : ℝ) (hε : 0 < ε) :
         (f n : ℝ) ≤ L + (1 / 2 + ε) * J := by
   sorry
 
-/-- Explicit two-sided bounds when the floor logarithm is at least two to the power 164. -/
-@[category research solved, AMS 5 11, formal_proof using lean4 at "<repo url>"]
-theorem erdos_963.variants.f_bounds {n : ℕ} (hn : 2^164 ≤ Nat.log 2 n) :
+/-- With $L=\log_2 n$ and $J=\log_2 L$, if $\lfloor\log_2 n\rfloor\geq 2^{164}$ then
+$L+J/3-4\log_2 J-60\leq f(n)\leq L+J/2+4$. -/
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "<Palomar entry url>"]
+theorem erdos_963.variants.f_bounds {n : ℕ} (hn : 2 ^ 164 ≤ Nat.log 2 n) :
     let L := Real.logb 2 n
     let J := Real.logb 2 L
     L + J / 3 - 4 * Real.logb 2 J - 60 ≤ (f n : ℝ) ∧
       (f n : ℝ) ≤ L + J / 2 + 4 := by
   sorry
 
-/-- The extremal function is asymptotic to the base-two logarithm. -/
-@[category research solved, AMS 5 11, formal_proof using lean4 at "<repo url>"]
-theorem erdos_963.variants.asymptotic :
-    (fun n : ℕ => (f n : ℝ)) ~[atTop] (fun n : ℕ => Real.logb 2 n) := by
-  sorry
-
-/-- At every cardinality, the dissociated rank is within three of the floor logarithm. -/
-@[category research solved, AMS 5 11, formal_proof using lean4 at "<repo url>"]
+/-- For every $n$, $f(n)\geq \lfloor\log_2 n\rfloor - 3$. -/
+@[category research solved, AMS 5 11,
+  formal_proof using lean4 at "<Palomar entry url>"]
 theorem erdos_963.variants.within_three (n : ℕ) : Nat.log 2 n ≤ f n + 3 := by
   sorry
 
 ```
 
+Three variants from the earlier draft are left out. The eventual floor bound is `erdos_963.variants.plus 0`. The divergence of $f(n)-\log_2 n$ follows from `erdos_963.variants.second`. The asymptotic equivalence is now part (i). All three remain proved in [Verification.lean](Verification.lean) as `erdos963_eventually`, `erdos963_difference` and `erdos963_asymptotic`.
+
 ## PR description
 
 **Title** Add Lean-verified second-order estimates for Erdős problem 963
 
-The variants record a diverging surplus over the base-two logarithm, the second-order bounds, the eventual floor bound with an explicit threshold, and a lower bound within three of the floor logarithm at every cardinality. They use the existing `Erdos963.f` on arbitrary finite real sets. The proof repository proves definitional equality with its internal extremal function and checks the resulting theorem signatures against the vendored upstream definition.
+This PR fills in the answer $\log_2 n$ for part (i) and marks it solved. The leading asymptotic was already implied by earlier results. It also adds solved variants: every fixed gain over the floor logarithm eventually, the floor bound with an explicit threshold, the second-order bounds in eventual and explicit form, and a lower bound within three of the floor logarithm at every cardinality. They use the existing `Erdos963.f` on arbitrary finite real sets. The proof repository proves definitional equality with its internal extremal function and checks the resulting theorem signatures against the vendored upstream definition.
 
-The leading asymptotic is included as a solved variant. The all-positive-integer floor bound in part (ii) and the positive-real variant remain open. The local Lean audit checks the variant proofs using only `propext`, `Classical.choice`, and `Quot.sound`.
+The all-positive-integer floor bound in part (ii) and the positive-real variant remain open. The local Lean audit checks the proofs using only `propext`, `Classical.choice`, and `Quot.sound`.
 
 Chris Ozols directed the work. GPT-6.3 Astra produced the mathematics and Lean. The lower-bound argument builds on the Erdős #1 cube-root construction credited to GPT-6 Astra in Boris Alexeev’s repository.
