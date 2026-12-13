@@ -1,8 +1,12 @@
-import Astra963.Residues
+module
+
+public import Astra963.Residues
 
 /-! The same walk with an integral nonzero terminal condition. Subtract the
 terminal height from all slots to use the existing divisibility argument.
 The raw labels here are all congruent to minus two to the word length. -/
+
+@[expose] public section
 
 namespace Astra963.Sweep
 open Finset

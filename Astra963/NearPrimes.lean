@@ -1,7 +1,12 @@
-import Astra963.NearSieve
+module
+
+public import Astra963.NearSieve
 
 /-! A kernel-checked rational upper bound for the prime reciprocal square sum.
 Through 500 we may overcount using a short sieve. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

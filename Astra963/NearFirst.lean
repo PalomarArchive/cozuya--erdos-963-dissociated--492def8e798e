@@ -1,8 +1,13 @@
-import Astra963.NearMoment
+module
+
+public import Astra963.NearMoment
 
 /-! First rounding. Group the Möbius terms by the divisor e before
 estimating their variance. This keeps the frequencies in each group
 scaled by a common factor and allows a summable e^(-3/2) norm bound. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

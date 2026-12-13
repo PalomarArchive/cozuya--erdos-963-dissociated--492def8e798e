@@ -1,10 +1,15 @@
-import Astra963.Recurrence
-import Astra963.Estimate
+module
+
+public import Astra963.Recurrence
+public import Astra963.Estimate
 
 /-!
 Inequalities for the extremal function after an arbitrary finite number
 of iterations, and after the first two iterations with explicit constants.
 -/
+
+@[expose] public section
+
 namespace Astra963
 open Rec
 

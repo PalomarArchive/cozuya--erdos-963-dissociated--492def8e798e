@@ -1,7 +1,12 @@
-import Astra963.Imports
+module
+
+public import Astra963.Imports
 
 /-! Signed and balanced ternary relations. These are the two usual
 indexed formulations of dissociation used for problems 1 and 963. -/
+
+@[expose] public section
+
 namespace Astra963
 open Finset
 

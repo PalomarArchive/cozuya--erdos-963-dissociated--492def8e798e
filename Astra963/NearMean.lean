@@ -1,16 +1,20 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Topology.Ultrafilter
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Topology.Ultrafilter
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.Positivity
 
 /-! A translation-invariant average for bounded functions. Finite moving
 averages in finitely many directions, followed by an ultrafilter limit.
 We extend the linear map for convenience. Only bounded functions are used
 when invoking positivity or invariance. No measurability hypotheses are needed. -/
+
+@[expose] public section
 
 noncomputable section
 namespace Astra963.Near
@@ -220,7 +224,7 @@ private theorem mean_exists (G : Type) [AddCommGroup G] : Nonempty (Mean G) := b
       ((le_div_iff₀ (by positivity : 0 < ((i.2+1 : ℕ):ℝ))).mp (hm i t h₁ f B hB))
   exact hk.not_ge (by rwa [mul_comm] at hu)
 
-def av : (G → ℝ) →ₗ[ℝ] ℝ := (Classical.choice (mean_exists G)).val
+@[no_expose] def av : (G → ℝ) →ₗ[ℝ] ℝ := (Classical.choice (mean_exists G)).val
 
 @[simp] lemma av_const (c : ℝ) : av (G:=G) (fun _ => c) = c :=
   (Classical.choice (mean_exists G)).constant c

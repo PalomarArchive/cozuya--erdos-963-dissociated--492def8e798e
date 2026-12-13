@@ -1,7 +1,12 @@
-import Astra963.Moduli
-import Astra963.Sample
+module
+
+public import Astra963.Moduli
+public import Astra963.Sample
 
 /-! Transfer of a short modular certificate to selected input labels. -/
+
+@[expose] public section
+
 open Finset
 namespace Astra963
 

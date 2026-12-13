@@ -1,6 +1,11 @@
-import Astra963.NearDen
+module
+
+public import Astra963.NearDen
 
 /-! Elementary second-moment identities and a weighted bound for sums. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

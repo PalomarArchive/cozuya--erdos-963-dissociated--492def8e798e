@@ -22,8 +22,9 @@ verify() (
   run lake --version
   run python3 scripts/audit.py pins
   run sha256sum --check --quiet SOURCE_SHA256SUMS
+  run python3 scripts/audit.py sources
   run lake clean astra963
-  run lake build Astra963 FormalConjecturesVendored Verification
+  run lake build Astra963 FormalConjecturesVendored Verification Challenge Solution
   run lake env lean --trust=0 scripts/ExactStatements.lean
   if [[ ${1:-} == --replay ]]; then
     run env LEAN_NUM_THREADS=1 lake env leanchecker -v Astra963

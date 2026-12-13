@@ -1,6 +1,11 @@
-import Astra963.NearPool
+module
+
+public import Astra963.NearPool
 
 /-! Quadratic majorants of the cost of an integer count. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

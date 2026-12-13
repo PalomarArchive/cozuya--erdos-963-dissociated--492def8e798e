@@ -1,9 +1,14 @@
-import Astra963.Imports
+module
+
+public import Astra963.Imports
 
 /-!
 The upper estimate for the extremal function.  We include a proof of the
 classical variance argument to make the asymptotic comparison self-contained.
 -/
+
+@[expose] public section
+
 open Finset
 namespace Astra963
 

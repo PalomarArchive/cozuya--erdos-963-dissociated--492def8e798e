@@ -1,9 +1,14 @@
-import Astra963.NearAffine
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.IntervalCases
+module
+
+public import Astra963.NearAffine
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.IntervalCases
 
 /-! Counting ternary representations of large coefficient sum.
 Instead of convolution we weight a digit e by 5^(e+1), and count both signs. -/
+
+@[expose] public section
+
 namespace Astra963.Near
 open Finset
 

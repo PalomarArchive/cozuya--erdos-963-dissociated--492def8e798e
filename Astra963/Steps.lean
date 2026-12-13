@@ -1,7 +1,11 @@
-import Astra963.Base
+module
+
+public import Astra963.Base
 
 /-! Peeling off an integer carry from the scaled average in the first slot.
 Slot numbers start at 0. A list is applied from left to right. -/
+
+@[expose] public section
 
 namespace Astra963.Sweep
 open Finset

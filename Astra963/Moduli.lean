@@ -1,7 +1,12 @@
-import Astra963.Selection
-import Astra963.Profiles
+module
+
+public import Astra963.Selection
+public import Astra963.Profiles
 
 /-! Balanced modular labels with a cube-root saving. -/
+
+@[expose] public section
+
 open Finset
 namespace Astra963
 

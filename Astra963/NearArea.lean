@@ -1,11 +1,16 @@
-import Astra963.NearMean
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+
+public import Astra963.NearMean
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
 
 /-! Averages of mesh samples j/J, with j from 0 through J-1.
 Only finite sums pass between this mesh and the two random phases. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset Filter Topology
@@ -40,7 +45,7 @@ private def fine := (Ultrafilter.of (atTop : Filter ℕ) : Filter ℕ)
 private instance : fine.NeBot := by unfold fine; infer_instance
 private lemma fine_le : fine ≤ atTop := Ultrafilter.of_le _
 
-def area : (ℝ → ℝ) →ₗ[ℝ] ℝ := (extend_limit fine grid).choose
+@[no_expose] def area : (ℝ → ℝ) →ₗ[ℝ] ℝ := (extend_limit fine grid).choose
 
 lemma area_of_tendsto {f : ℝ → ℝ} {c : ℝ}
     (h : Tendsto (fun J => grid J f) atTop (𝓝 c)) : area f = c :=

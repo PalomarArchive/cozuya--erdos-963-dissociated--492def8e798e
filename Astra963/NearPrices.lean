@@ -1,8 +1,13 @@
-import Astra963.NearBudget
-import Mathlib.Tactic.IntervalCases
+module
+
+public import Astra963.NearBudget
+public import Mathlib.Tactic.IntervalCases
 
 /-! Prices on a finite mesh. Each price is the first mesh point with
 enough candidates, or one if no such point exists. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

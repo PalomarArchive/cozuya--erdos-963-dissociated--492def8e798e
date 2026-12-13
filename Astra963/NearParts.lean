@@ -1,7 +1,12 @@
-import Astra963.NearMajorant
+module
+
+public import Astra963.NearMajorant
 
 /-! Numerical certificates on a finite partition. A part records an upper
 bound in millionths in the scaled coordinate. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

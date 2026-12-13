@@ -1,7 +1,12 @@
-import Astra963.NearCode
+module
+
+public import Astra963.NearCode
 
 /-! The two roundings preserve every ternary zero relation of a selection
 of total cost below one. The low binary digits remove the early lists. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

@@ -1,8 +1,13 @@
-import Astra963.NearPrices
+module
+
+public import Astra963.NearPrices
 
 /-! Choosing the terminal triple. For distinct positive integer codes an
 obstruction has the form a + b = c up to permutation. For fixed a the
 graph of such obstructions contains no triangle. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

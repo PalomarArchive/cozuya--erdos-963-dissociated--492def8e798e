@@ -1,8 +1,13 @@
-import Astra963.Grid
-import Astra963.Sample
+module
+
+public import Astra963.Grid
+public import Astra963.Sample
 
 /-! Three preliminary coordinates and an independent linear measurement
 over a prime field. No limiting distributions are used. -/
+
+@[expose] public section
+
 open Finset
 open scoped BigOperators
 namespace Astra963.Grid

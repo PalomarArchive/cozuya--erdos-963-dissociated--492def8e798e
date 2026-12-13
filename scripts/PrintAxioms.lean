@@ -1,5 +1,8 @@
+module
+
 import Verification
 import Astra963.Uniform
+import Solution
 
 #print axioms Astra963.large
 #print axioms Astra963.erdos963_plus
@@ -45,3 +48,10 @@ import Astra963.Uniform
 #print axioms Astra963.rate_condition
 #print axioms Astra963.capacity_binary
 #print axioms Astra963.strong_crude
+#print axioms Erdos963.erdos963_difference
+#print axioms Erdos963.erdos963_second
+#print axioms Erdos963.f_bounds
+#print axioms Erdos963.erdos963_plus
+#print axioms Erdos963.erdos963_floor
+#print axioms Erdos963.erdos963_three
+#print axioms Erdos963.erdos963_asymptotic

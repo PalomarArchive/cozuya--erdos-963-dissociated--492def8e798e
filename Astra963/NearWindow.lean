@@ -1,12 +1,17 @@
-import Astra963.NearMean
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Data.Int.Interval
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+
+public import Astra963.NearMean
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
 
 /-! Half-open rounding windows. A phase shift preserving the second factor
 removes the fractional parts from a floor difference exactly. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

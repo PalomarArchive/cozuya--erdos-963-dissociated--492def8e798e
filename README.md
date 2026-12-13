@@ -28,7 +28,9 @@ The all-size bound permits negative numbers and zero. For a finite set $P$ of po
 
 The bridge is in [Verification.lean](Verification.lean). [PROOF.md](PROOF.md) gives the statements and arguments. [PROVENANCE.md](PROVENANCE.md) records authorship and upstream pins.
 
-Run `bash scripts/fetch-deps.sh` and `./verify.sh` with the Lean version in [lean-toolchain](lean-toolchain). See [REPRODUCE.md](REPRODUCE.md) for installation and [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md) for the recorded run.
+[Challenge.lean](Challenge.lean) states the main results against the Formal Conjectures definition, importing Mathlib only, with every proof left as `sorry`. [Solution.lean](Solution.lean) proves the same declarations from the bridge. [comparator.json](comparator.json) lists them for Lean's `lake comparator`, and [formalization.yaml](formalization.yaml) is the project's self-report. Every Lean file uses Lean's module system. This is the layout the [Palomar registry](https://palomar-registry.org/) checks; submissions go to https://submit.palomar-registry.org/.
+
+Run `bash scripts/fetch-deps.sh` and `./verify.sh` with the Lean version in [lean-toolchain](lean-toolchain), then `./scripts/comparator.sh` to judge the solution against the challenge. See [REPRODUCE.md](REPRODUCE.md) for installation and [VERIFICATION_REPORT.md](VERIFICATION_REPORT.md) for the recorded run.
 
 ## Citation
 

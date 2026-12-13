@@ -1,7 +1,12 @@
-import Astra963.NearPrimes
+module
+
+public import Astra963.NearPrimes
 
 /-! Counting the primitive second roundings in one slot. The normalized
 second phase z has period one before the sieve. -/
+
+@[expose] public section
+
 noncomputable section
 namespace Astra963.Near
 open Finset

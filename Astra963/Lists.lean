@@ -1,7 +1,11 @@
-import Astra963.ListVariance
+module
+
+public import Astra963.ListVariance
 
 /-! Prescribe a finite list of labels and residues while preserving every
 signed relation. The input lists need not be disjoint. -/
+
+@[expose] public section
 
 namespace Astra963
 open Finset

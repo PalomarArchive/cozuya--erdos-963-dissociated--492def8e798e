@@ -1,9 +1,14 @@
-import Astra963.Imports
+module
+
+public import Astra963.Imports
 
 /-!
 Finite sampling via an affine map over a prime field.
 Everything below is an integer count, including the variance estimate.
 -/
+
+@[expose] public section
+
 open Finset
 namespace Astra963
 

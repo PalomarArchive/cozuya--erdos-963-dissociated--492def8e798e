@@ -1,11 +1,16 @@
-import Astra963.Real
-import Astra963.Upper
+module
+
+public import Astra963.Real
+public import Astra963.Upper
 
 /-!
 Putting together the lower bound for arbitrary sets and the upper
 bound from the integer interval. The leading equivalence is included
 for comparison. The new information here is in the second term.
 -/
+
+@[expose] public section
+
 open Filter Asymptotics
 namespace Astra963
 

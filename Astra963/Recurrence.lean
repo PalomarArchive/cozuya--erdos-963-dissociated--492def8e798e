@@ -1,6 +1,11 @@
-import Astra963.Binary
+module
+
+public import Astra963.Binary
 
 /-! Quantitative iteration of the capacity bound. -/
+
+@[expose] public section
+
 namespace Astra963.Rec
 
 def tier (h : ℕ) := Nat.log 2 h / 3

@@ -1,6 +1,10 @@
-import Astra963.Residues
+module
+
+public import Astra963.Residues
 
 /-! Real adjacent averages and monotone bounds on prefix sums. -/
+
+@[expose] public section
 
 noncomputable section
 namespace Astra963.Sweep
