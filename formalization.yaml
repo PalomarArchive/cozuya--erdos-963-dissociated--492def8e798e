@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # formalization.yaml v0.4, the self-report read by the Palomar registry.
-# Every value here was taken from README.md, PROVENANCE.md, PRIOR_ART.md,
-# VERIFICATION_REPORT.md and CITATION.cff. Lines marked REVIEW are judgment
-# calls or facts those files do not record; the maintainer should confirm or
-# complete them before submitting.
+# The values here come from README.md, PROVENANCE.md, PRIOR_ART.md, PROOF.md,
+# VERIFICATION_REPORT.md, CITATION.cff, the Lean files and the cited sources.
+# Comments say where a value is a choice made for this file or where the
+# repository does not record a fact.
 version: "v0.4"
 
 project:
@@ -26,22 +26,35 @@ project:
     - "Chris Ozols"
 
 classification:
-  # REVIEW: chosen for this file; the repository does not record subject codes.
-  # The Formal Conjectures problem file uses the two-digit AMS subjects 5 and 11.
+  # Chosen for this file; the repository records no subject codes. The Formal
+  # Conjectures problem file uses the two-digit AMS subjects 5 and 11.
   arxiv: ["math.CO", "math.NT"]
   msc2020: ["11B75", "05D05", "68V20"]
 
 sources:
-  # Result origin: the estimates are first presented by this formalization and
-  # the outline in PROOF.md. Every other source is background or other.
+  # Result origin: the estimates for arbitrary finite sets of reals are first
+  # presented by this formalization and the outline in PROOF.md, so the first
+  # entry is `original-proof` and the standard then allows only `background`
+  # or `other` for the rest. The earlier construction that the Lean
+  # development re-proves is the "Reflected Layers" entry below.
   - title: "Second-order estimate for Erdős problem 963 on arbitrary real sets (PROOF.md in this repository)"
     type: original-proof
     relationship: other
     location: "PROOF.md"
     note: >-
       GPT-6.3 Astra produced the mathematics and the original Lean development
-      under the direction of Chris Ozols. PRIOR_ART.md records what is new
-      relative to the sources checked and makes no exhaustive priority claim.
+      under the direction of Chris Ozols. The contribution presented here is a
+      transfer. The balanced modular labels with a cube-root saving are an
+      earlier construction, from "Reflected Layers and a Cube-Root Saving for
+      Distinct Subset Sums" (listed below), where they give the interval
+      bound for Erdős problem 1. This work realizes those balanced congruences
+      on elements selected from an arbitrary finite set of reals (PROOF.md,
+      section 2.3), which carries the cube-root saving over to the minimum
+      over all n-element real sets and gives the J/3 term in the lower bound
+      for f. The earlier construction is not claimed as new. The Lean
+      development re-proves it locally as Astra963.good_of_cube and uses it as
+      the modular input. PRIOR_ART.md records what is new relative to the
+      sources checked and makes no exhaustive priority claim.
   - title: "Erdős Problem 963"
     authors:
       - "Thomas F. Bloom"
@@ -61,15 +74,30 @@ sources:
   - title: "Reflected Layers and a Cube-Root Saving for Distinct Subset Sums"
     id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/pdf/Erdos1b.pdf"
     type: "paper"
-    location: "Theorem 1.1, Lemma 2.3, Proposition 3.1 and section 4"
+    location: "Lemma 2.3 (Determinant and labels), Proposition 3.1 and section 4, estimate (4.1); Theorem 1.1 for the interval bound"
     relationship: other
-    # REVIEW: no author_endorsement is given because the repository does not
-    # record whether the authors of this source were contacted.
+    # No author_endorsement is given: the repository does not record whether
+    # the authors of this source were contacted.
     note: >-
-      The balanced modular input comes from this cube-root construction for
-      Erdős problem 1, formalized in Boris Alexeev's repository and credited
-      there to GPT-6 Astra. The interval result is known; the new content is
-      its transfer to arbitrary real sets.
+      Earlier construction, re-proved and used here. Lemma 2.3 gives r
+      residues modulo q whose equal-cardinality subset sums are distinct.
+      With Proposition 3.1, estimate (4.1) in section 4 bounds q / 2^r by
+      3 / (2K) at a size r of order K^3. Astra963.good_of_cube in
+      Astra963/Moduli.lean proves the corresponding statement: for K >= 2 and
+      every r >= K^3 there are a modulus q > 0 with K q <= 2 * 2^r and r
+      labels below q such that every relation with coefficients in
+      {-1, 0, 1} and coefficient sum zero that vanishes modulo q is trivial.
+      That property is the same as distinct equal-cardinality subset sums
+      modulo q. The Lean proof is local: it uses an adjacent-averaging walk
+      (PROOF.md, section 2.2), not the source's determinant and
+      return-probability argument, and its constant is weaker than the
+      source's. good_of_cube is the modular input to the lower bounds for
+      arbitrary finite sets of reals (used in Astra963/Scales.lean and
+      Astra963/Recurrence.lean). Theorem 1.1, the interval bound for Erdős
+      problem 1, is known and is not formalized here. The relationship is
+      `other`, with this note, because the main results are first presented
+      here. The construction is formalized in Boris Alexeev's repository and
+      credited to GPT-6 Astra.
   - title: "Erdős problem 963 on the erdosproblems.ai wiki"
     id: "https://erdosproblems.ai/wiki/problems/number_theory/E0963"
     type: "web page"
@@ -80,12 +108,18 @@ sources:
       already gives f(n) ~ L. PRIOR_ART.md compares them with this work.
 
 related_formalizations:
-  # REVIEW: `builds-on` follows PROVENANCE.md, which says the balanced modular
-  # input comes from the construction formalized there. Use `adapts` instead if
-  # Lean code from that repository was adapted.
+  # `builds-on` follows PROVENANCE.md, which says the balanced modular input
+  # comes from the construction formalized there. The repository does not
+  # record any Lean code taken from that repository; good_of_cube is proved
+  # locally.
   - id: "https://github.com/plby/lean-proofs/tree/8822f7ddef30fadbd92e1c6ab4ed897af356af5e"
     relationship: builds-on
-    note: "Boris Alexeev's repository, which formalizes the cube-root construction for Erdős problem 1."
+    note: >-
+      Boris Alexeev's repository, which formalizes the cube-root construction
+      for Erdős problem 1 from "Reflected Layers and a Cube-Root Saving for
+      Distinct Subset Sums". This repository re-proves the balanced modular
+      part of that construction as Astra963.good_of_cube and does not import
+      that repository.
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/963.lean"
     relationship: other
     note: >-
@@ -147,12 +181,11 @@ status:
       comparator_config: "comparator.json"
 
 automation:
-  # REVIEW: the repository does not record the harness, elapsed time, spend,
-  # hardware or prompts for any of these phases, so framework, tool_setup,
-  # cost and prompting_notes are left out. Add them where known.
+  # The repository does not record the harness, elapsed time, spend, hardware
+  # or prompts for any of these phases, so those fields are left out.
   methods:
-    # REVIEW: `autonomous` is a reading of "produced the mathematics and the
-    # original Lean development"; use `agent` if that describes the run better.
+    # `autonomous` reads PROVENANCE.md: GPT-6.3 Astra "produced the mathematics
+    # and the original Lean development".
     - method: autonomous
       models: ["GPT-6.3 Astra"]
       tool_setup: "Produced the mathematics and the original Lean development in Astra963, directed by Chris Ozols."
@@ -160,7 +193,7 @@ automation:
       models: ["GPT-6"]
       framework: "OpenAI Codex"
       tool_setup: "Packaged the repository and wrote the Formal Conjectures bridge (Verification.lean) and the verification harness."
-    # REVIEW: no model is named for this phase.
+    # The repository does not name a model for this phase.
     - method: agent
       models: []
       framework: "Claude Code"
@@ -171,20 +204,35 @@ automation:
   notes: >-
     Chris Ozols directed the project. All mathematics and proofs were produced
     by AI systems and checked by Lean's kernel. The lower-bound argument builds
-    on the Erdős problem 1 cube-root construction credited to GPT-6 Astra in
-    Boris Alexeev's repository.
+    on the Erdős problem 1 cube-root construction, which is formalized in
+    Boris Alexeev's repository and credited to GPT-6 Astra.
 
 fidelity:
   divergences: >-
-    None known. No external source is formalized. The statements use the
-    Formal Conjectures definition of f unchanged. PROOF.md is an outline of
-    the argument; the Lean development is the authoritative statement and
-    proof.
+    The main results are first presented here, so there is no external source
+    for them to diverge from. Their statements use the Formal Conjectures
+    definition of f unchanged. One earlier result is re-proved: the balanced
+    modular construction of "Reflected Layers and a Cube-Root Saving for
+    Distinct Subset Sums" (Lemma 2.3 with estimate (4.1) of section 4, which
+    rests on Proposition 3.1) appears as Astra963.good_of_cube. It differs
+    from the source in three ways. First, the property is stated for
+    relations with coefficients in {-1, 0, 1} and coefficient sum zero, which
+    is equivalent to the source's distinct equal-cardinality subset sums
+    modulo q. Second, the bound is K q <= 2 * 2^r for every r >= K^3, a
+    weaker constant than the source's q / 2^r < 3 / (2K) at its own sizes r,
+    and the padding to every larger r is done on the modular labels, by
+    doubling the modulus and labels and adjoining the label 1. Third, the
+    proof is a local averaging argument and not a formalization of the
+    source's proof. Theorem 1.1 and Lemma 1.2 of that source are not
+    formalized. The transfer of the construction to arbitrary finite sets of
+    reals is the contribution of this work and has no earlier source to
+    compare with. PROOF.md is an outline of the argument; the Lean
+    development is the authoritative statement and proof.
 
 review:
-  # REVIEW: `agent-reviewed` reflects the automated statement and axiom audits
-  # and AI review of the packaging. README.md states that independent human
-  # review is pending.
+  # `agent-reviewed` reflects the automated statement and axiom audits and AI
+  # review of the packaging. README.md states that independent human review
+  # is pending.
   status: "agent-reviewed"
   reviewers: []
   notes: >-
