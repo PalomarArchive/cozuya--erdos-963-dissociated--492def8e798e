@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -80,11 +81,20 @@ def has_module_header(text):
 
 def check_sources():
     """Every Lean file is a module of at most 10,000 lines; Challenge.lean stays small."""
-    files = subprocess.check_output(
-        ["git", "ls-files", "--cached", "--others", "--exclude-standard", "--", "*.lean"],
-        text=True,
-    ).split("\n")
-    files = sorted(name for name in files if name)
+    if Path(".git").exists():
+        files = subprocess.check_output(
+            ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "*.lean"],
+            text=True,
+        ).split("\0")
+        files = sorted(name for name in files if name)
+    else:
+        # Release archives lack Git metadata. Skip generated trees from .gitignore.
+        files = []
+        for root, dirs, names in os.walk("."):
+            if root == ".":
+                dirs[:] = [d for d in dirs if d not in {".lake", ".tools", ".build"}]
+            files.extend(str(Path(root) / name) for name in names if name.endswith(".lean"))
+        files.sort()
     problems = []
     for name in files:
         path = Path(name)

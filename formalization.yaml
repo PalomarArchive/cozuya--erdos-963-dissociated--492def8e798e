@@ -101,12 +101,11 @@ status:
     size, and the asymptotic equivalence f(n) ~ log2 n, all for the Formal
     Conjectures definition of f on arbitrary finite sets of reals. Not
     formalized, and open: f(n) >= floor(log2 n) for every positive integer n.
-    The only sorries are upstream placeholders in the vendored Formal
-    Conjectures problem file: three open-problem statements and the
-    undetermined answer definition for part (i). No result claimed here
-    depends on them, which the axiom audit and the comparator check.
-  # REVIEW: these count the upstream placeholders in the vendored file. The
-  # proofs in Astra963, Verification.lean and Solution.lean contain none.
+    The four counted placeholders come from the vendored Formal Conjectures
+    file (three open-problem statements and the answer definition for part i).
+    Challenge.lean deliberately leaves seven proofs as sorry for the comparator.
+    The v0.4 schema excludes those seven from sorry_count. Solution.lean proves
+    all seven results without relying on any of these placeholders.
   sorry_count: 4
   sorry_in_definitions: 1
   axioms: ["propext", "Classical.choice", "Quot.sound"]
